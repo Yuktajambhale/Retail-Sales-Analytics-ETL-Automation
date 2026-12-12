@@ -127,6 +127,11 @@ The datasets include customer details, product information, order transactions, 
 - Successfully tested the scheduled ETL workflow.
 
 **Tested Execution Time:** Approximately 5.23 minutes.
+ ### Automation Execution Proof
+
+![ETL Automation Proof](./ETL_Automation_Proof.png)
+
+The scheduled ETL task was tested successfully using Windows Task Scheduler, with an exit code of 0 and no missed runs at the time of testing.
 
 Scheduled execution depends on the configured Windows login and power settings.
 
