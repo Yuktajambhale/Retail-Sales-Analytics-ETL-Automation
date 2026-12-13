@@ -1,14 +1,14 @@
-
 <div align="center">
 
 # RETAIL SALES ANALYTICS & ETL AUTOMATION
 
-### Data Analytics | ETL Automation | Business Intelligence
+### Data Analytics | Data Automation | Business Intelligence | Web Application
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
+![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
 
 ![Records](https://img.shields.io/badge/Records-1.5_Million-087F8C?style=flat-square)
 ![ETL](https://img.shields.io/badge/ETL-Automated-2563EB?style=flat-square)
@@ -21,15 +21,22 @@
 
 ## 01 | PROJECT OVERVIEW
 
-This project focuses on analyzing retail sales data and automating the ETL process using Python, MySQL, and Power BI.
+An end-to-end retail sales analytics and data automation project developed using Python, MySQL, Flask, and Power BI.
 
-The pipeline cleans and combines multiple datasets, loads the processed data into MySQL, and helps analyze business performance through an interactive Power BI dashboard.
+The project processes large retail datasets, automates the ETL workflow, allows users to upload new datasets and create orders through a web application, and generates interactive business intelligence reports.
 
-The ETL workflow is scheduled to run daily using Windows Task Scheduler.
-
-| **1.5 Million** | **37** | **4** | **Daily** |
+| **1,500,011** | **37** | **4** | **Daily** |
 |:---:|:---:|:---:|:---:|
-| Records Processed | Final Columns | Source Datasets | ETL Schedule |
+| Final Records | Final Columns | Source Datasets | ETL Schedule |
+
+### Project Objectives
+
+- Automate repetitive data processing tasks.
+- Process and validate large retail datasets.
+- Store processed data in MySQL.
+- Enable CSV uploads and manual order entry.
+- Monitor pipeline execution and errors.
+- Generate business insights using SQL and Power BI.
 
 ---
 
@@ -37,109 +44,319 @@ The ETL workflow is scheduled to run daily using Windows Task Scheduler.
 
 | Technology | Purpose |
 |:---|:---|
-| Python | ETL pipeline and automation |
+| Python | ETL development and automation |
 | Pandas & NumPy | Data cleaning and transformation |
 | MySQL | Data storage |
 | SQLAlchemy & PyMySQL | Database connectivity |
 | SQL | Business analysis |
 | Power BI | Dashboard and reporting |
+| Flask | Web application and backend APIs |
+| HTML, CSS & JavaScript | Website development |
+| FileLock | Pipeline execution control |
 | Jupyter Notebook | Exploratory data analysis |
-| Windows Task Scheduler | Pipeline scheduling |
+| Windows Task Scheduler | Scheduled automation |
 | Python Logging | Execution monitoring |
 | Git & GitHub | Version control |
 
 ---
 
-## 03 | PROJECT WORKFLOW
+## 03 | PROJECT ARCHITECTURE
 
-**Raw CSV Data → Python ETL → MySQL → SQL Analysis & Power BI**
+```mermaid
+flowchart TD
+    A["RETAIL DATA PORTAL<br/>CSV Upload and Manual Order"]
+    B["DATA VALIDATION"]
+    C["RAW CSV DATASETS"]
+    D["PYTHON ETL AUTOMATION"]
+    E["MYSQL DATABASE"]
+    F["SQL ANALYSIS AND POWER BI"]
 
-- Extract data from CSV files.
-- Clean and transform data using Python.
-- Load processed data into MySQL.
-- Analyze business performance using SQL.
-- Visualize business performance using Power BI.
-- Automate ETL execution using Windows Task Scheduler.
+    A --> B --> C --> D --> E --> F
+
+    style A fill:#1E40AF,color:#fff,stroke:#1E40AF
+    style B fill:#087F8C,color:#fff,stroke:#087F8C
+    style C fill:#475569,color:#fff,stroke:#475569
+    style D fill:#1E40AF,color:#fff,stroke:#1E40AF
+    style E fill:#087F8C,color:#fff,stroke:#087F8C
+    style F fill:#1E40AF,color:#fff,stroke:#1E40AF
+```
+
+### Automation & Monitoring
+
+| Component | Function |
+|:---|:---|
+| Windows Task Scheduler | Daily ETL execution |
+| Pipeline Logs | Execution status and error monitoring |
+| Execution History | CSV upload and manual order history |
+| Power BI Refresh | Retrieve updated data from MySQL |
+
+The system supports scheduled batch processing and user-triggered ETL execution.
+
+Scheduled ETL execution starts directly from the existing raw CSV datasets.
 
 ---
 
 ## 04 | DATASET OVERVIEW
 
-This project uses synthetic retail data to demonstrate large-scale data processing, ETL automation, and business analytics.
+The project uses synthetic retail data to demonstrate large-scale data processing, automation, and business analytics.
 
-| Dataset | Records |
-|:---|---:|
-| Customers | 50,000 |
-| Products | 5,000 |
-| Orders | 1,000,000 |
-| Order Items | 1,500,000 |
-| **Final Sales Dataset** | **1,500,000** |
+| Dataset | Initial Records | Updated Records |
+|:---|---:|---:|
+| Customers | 50,000 | 50,010 |
+| Products | 5,000 | 5,010 |
+| Orders | 1,000,000 | 1,000,011 |
+| Order Items | 1,500,000 | 1,500,011 |
+| **Final Sales Dataset** | **1,500,000** | **1,500,011** |
 
-**Final Dataset Size:** 1,500,000 rows × 37 columns
+**Final Dataset Size:** 1,500,011 rows x 37 columns
 
-The datasets include customer details, product information, order transactions, payment methods, discounts, sales, costs, and profit.
+### Dataset Information
+
+- Customer details
+- Product information and categories
+- Order transactions
+- Payment methods
+- Shipping information
+- Product quantities
+- Sales and discounts
+- Costs and profit
 
 ---
 
-## 05 | ETL PIPELINE & AUTOMATION
+## 05 | ETL PIPELINE
 
 ### Extract
 
 - Loaded four source CSV datasets using Pandas.
-- Checked dataset structure and data types.
+- Inspected dataset structure and data types.
+- Checked missing values and duplicate records.
 
 ### Transform
 
-- Checked missing values and duplicate records.
 - Converted date columns into datetime format.
 - Combined customer, product, order, and order item datasets.
 - Removed redundant columns.
 - Created year, month, month name, quarter, and year-month columns.
-- Exported the final processed dataset.
+- Validated the final dataset.
+- Exported the processed sales dataset.
 
 ### Load
 
 - Connected Python to MySQL using SQLAlchemy and PyMySQL.
-- Loaded records in batches of 50,000.
-- Used a staging table to replace the existing sales table after validation.
+- Loaded data in batches of 50,000 records.
+- Used a staging table before replacing the existing sales table.
 - Verified the final record count.
 
 ### Data Validation
 
 | Validation | Result |
-|:---|---:|
-| Source Missing Values | 0 |
-| Source Duplicate Records | 0 |
-| Final CSV Records | 1,500,000 |
-| MySQL Records | 1,500,000 |
+|:---|:---:|
+| Initial Source Missing Values | 0 |
+| Initial Source Duplicate Records | 0 |
+| Final Processed Records | 1,500,011 |
+| MySQL Records | 1,500,011 |
 | Record Count Validation | Passed |
-
-### Automation
-
-![Schedule](https://img.shields.io/badge/Schedule-Daily_9_PM-2563EB?style=flat-square)
-![Logging](https://img.shields.io/badge/Logging-Enabled-087F8C?style=flat-square)
-![Test](https://img.shields.io/badge/Test-Successful-2E8B57?style=flat-square)
-
-- Automated the ETL and MySQL loading scripts.
-- Scheduled daily execution at 9:00 PM.
-- Recorded execution time, errors, and pipeline status.
-- Stored database credentials in a local environment file.
-- Successfully tested the scheduled ETL workflow.
-
-**Tested Execution Time:** Approximately 5.23 minutes.
- ### Automation Execution Proof
-
-![ETL Automation Proof](./ETL_Automation_Proof.png)
-
-The scheduled ETL task was tested successfully using Windows Task Scheduler, with an exit code of 0 and no missed runs at the time of testing.
-
-Scheduled execution depends on the configured Windows login and power settings.
 
 ---
 
-## 06 | SQL BUSINESS ANALYSIS
+## 06 | ETL AUTOMATION & MONITORING
 
-Used SQL queries to analyze:
+![Schedule](https://img.shields.io/badge/Schedule-Daily_9_PM-2563EB?style=flat-square)
+![Logging](https://img.shields.io/badge/Logging-Enabled-087F8C?style=flat-square)
+![Validation](https://img.shields.io/badge/Validation-Enabled-2E8B57?style=flat-square)
+
+### Automation Features
+
+- Automated execution of ETL and MySQL loading scripts.
+- Configured daily execution at 9:00 PM using Windows Task Scheduler.
+- Recorded execution time, pipeline status, and errors.
+- Stored database credentials in a local environment file.
+- Used file locking to prevent overlapping pipeline executions.
+- Maintained data backups during web-triggered processing.
+
+### Automation Execution Proof
+
+<div align="center">
+
+<img src="./ETL_Automation_Proof.png" alt="ETL Automation Proof" width="95%">
+
+</div>
+
+The scheduled ETL task was successfully tested using Windows Task Scheduler.
+
+Scheduled execution depends on Windows login settings, power settings, and MySQL service availability.
+
+---
+
+## 07 | RETAIL DATA PORTAL
+
+A Flask-based local web application that allows users to manage retail data without manually executing Python scripts.
+
+The portal provides three main features:
+
+- CSV Upload
+- Manual Order Entry
+- Execution History
+
+### 7.1 | CSV UPLOAD
+
+The CSV upload interface allows users to add new retail records and automatically trigger the ETL pipeline.
+
+#### Features
+
+- Upload individual datasets or all four source datasets.
+- Support drag-and-drop CSV file selection.
+- Validate CSV structure and required columns.
+- Detect missing values and duplicate records.
+- Validate primary keys and foreign key relationships.
+- Append validated records to existing source datasets.
+- Automatically execute the ETL pipeline.
+- Update the MySQL database.
+- Display execution status, duration, and record count.
+
+#### Interface Preview
+
+<div align="center">
+
+<img src="./screenshots/csv_upload.png" alt="CSV Upload Interface" width="75%">
+
+</div>
+
+*CSV upload interface with four selected source files, before pipeline execution.*
+
+---
+
+### 7.2 | MANUAL ORDER ENTRY
+
+The manual order interface allows users to create new retail sales orders through a web form.
+
+| Input Field | Description |
+|:---|:---|
+| Customer ID | Existing customer identifier |
+| Product ID | Existing product identifier |
+| Order Date | Transaction date |
+| Quantity | Number of products |
+| Unit Price | Selling price per unit |
+| Discount Percentage | Applied discount |
+| Payment Method | Selected payment option |
+
+#### Automated Processing
+
+- Validate customer and product identifiers.
+- Generate new order and order item IDs.
+- Calculate gross sales and discount amounts.
+- Calculate net sales, total cost, and profit.
+- Update the source CSV datasets.
+- Execute the ETL pipeline.
+- Load updated records into MySQL.
+
+#### Interface Preview
+
+<div align="center">
+
+<img src="./screenshots/manual_order.png" alt="Manual Order Entry Interface" width="75%">
+
+</div>
+
+*Manual order entry form with sample transaction details, before submission.*
+
+---
+
+### 7.3 | EXECUTION HISTORY
+
+The execution history interface allows users to monitor previous CSV uploads and manual order requests.
+
+| Field | Description |
+|:---|:---|
+| Date & Time | History recording timestamp |
+| Execution Type | CSV Upload or Manual Order |
+| Status | Success or Failed |
+| Total Records | Final processed record count |
+| Execution Time | Processing duration |
+| Message | Execution details or error message |
+
+#### Interface Preview
+
+<div align="center">
+
+<img src="./screenshots/execution_history.png" alt="Execution History Interface" width="90%">
+
+</div>
+
+*Execution history displaying successful processing results and a rejected request used to test error handling.*
+
+Previous successful executions were imported into the execution history using verified results and pipeline completion timestamps.
+
+Scheduled ETL executions are monitored separately through pipeline logs.
+
+---
+
+### 7.4 | ERROR HANDLING
+
+- Rejects missing or invalid CSV files.
+- Rejects duplicate identifiers.
+- Validates relationships between datasets.
+- Validates manual order inputs.
+- Prevents overlapping pipeline executions.
+- Records failed web requests.
+- Restores backed-up CSV files when processing fails.
+
+Database status must be verified if a failure occurs during or after database loading. Automatic database rollback is not implemented.
+
+---
+
+## 08 | SYSTEM TESTING
+
+### Functional Testing
+
+| Test Scenario | Result | Final Records |
+|:---|:---:|---:|
+| Initial ETL Processing | Passed | 1,500,000 |
+| Scheduled ETL Execution | Passed | 1,500,000 |
+| CSV Upload | Passed | 1,500,010 |
+| Manual Order Entry | Passed | 1,500,011 |
+| Missing CSV Validation | Passed | No Change |
+| Execution History API | Passed | - |
+| Failed Request History | Passed | No Change |
+| Power BI Refresh | Passed | Updated |
+
+### Execution Performance
+
+| Execution Type | Status | Duration |
+|:---|:---:|---:|
+| CSV Upload | Success | 14.28 minutes |
+| Manual Order | Success | 14.63 minutes |
+| Empty CSV Upload Request | Rejected | Less than 1 minute |
+
+Execution times are based on local testing.
+
+Successful request durations include validation, backups, data preparation, ETL processing, and database loading.
+
+The current implementation uses full batch processing rather than incremental loading.
+
+### Manual Order Test
+
+| Metric | Value |
+|:---|---:|
+| Order ID | 1000011 |
+| Customer ID | 1 |
+| Product ID | 1 |
+| Quantity | 2 |
+| Unit Price | 15,000 |
+| Discount | 10% |
+| Net Sales | 27,000 |
+| Profit | 26,177.24 |
+| Payment Method | UPI |
+
+The new order was successfully verified in MySQL.
+
+Updated order and customer counts were reflected in the refreshed Power BI dashboard.
+
+---
+
+## 09 | SQL BUSINESS ANALYSIS
+
+SQL queries were developed to analyze:
 
 - Total sales, profit, orders, and customers.
 - Monthly and yearly sales trends.
@@ -149,35 +366,52 @@ Used SQL queries to analyze:
 - Monthly running sales totals.
 - Month-over-month sales growth.
 
-**SQL File:** [retail_sales_analysis.sql](retail_sales_analysis.sql)
+### Analysis Files
+
+| File | Description |
+|:---|:---|
+| [SQL Analysis](./retail_sales_analysis.sql) | SQL queries for business insights |
+| [EDA Notebook](./notebooks/retail_sales_analysis.ipynb) | Data cleaning, exploratory analysis, and visualization |
 
 ---
 
-## 07 | POWER BI DASHBOARD
+## 10 | POWER BI DASHBOARD
 
-### Business Performance Overview
+### BUSINESS PERFORMANCE OVERVIEW
+
+<div align="center">
 
 | TOTAL SALES | TOTAL PROFIT | TOTAL ORDERS |
 |:---:|:---:|:---:|
-| **17.34 B** | **2.46 B** | **1 M** |
+| **17.34 B** | **2.46 B** | **1,000,011** |
 
-| TOTAL CUSTOMERS | PROFIT MARGIN | QUANTITY SOLD |
-|:---:|:---:|:---:|
-| **50 K** | **14.18%** | **4.49 M** |
+| TOTAL CUSTOMERS | PROFIT MARGIN |
+|:---:|:---:|
+| **50,010** | **14.2%** |
+
+</div>
 
 ### Dashboard Preview
 
-![Retail Sales Dashboard](./Retail_sales_dashboard.png)
+<div align="center">
 
-### Dashboard Features
+<img src="./screenshots/dashboard.png" alt="Retail Sales Analytics Power BI Dashboard" width="100%">
 
-- Monthly sales trend
-- Sales distribution by category
-- Top 5 states by sales
-- Sales by customer segment
-- Profit margin by customer segment
-- Profit by category
-- Top 5 products by sales
+</div>
+
+*Final Power BI dashboard after CSV upload, manual order processing, and MySQL data refresh.*
+
+### Dashboard Visualizations
+
+| Visualization | Business Purpose |
+|:---|:---|
+| Monthly Sales Trend | Analyze monthly sales performance |
+| Sales Distribution by Category | Identify category contribution |
+| Top 5 States by Sales | Identify leading sales regions |
+| Sales by Customer Segment | Compare customer segment revenue |
+| Profit Margin by Customer Segment | Compare segment profitability |
+| Profit by Category | Identify profitable categories |
+| Top 5 Products by Sales | Identify leading products |
 
 ### Interactive Filters
 
@@ -190,100 +424,218 @@ Used SQL queries to analyze:
 
 - Consumer customers contributed the highest sales.
 - Electronics was the highest revenue-generating category.
-- UPI was the leading payment method by sales value.
-- The overall profit margin was approximately 14.18%.
+- Electronics contributed approximately 20.4% of total sales.
+- UPI was the leading payment method in the initial sales analysis.
+- The overall profit margin was approximately 14.2%.
 
-The monthly sales chart shows combined sales by calendar month across the selected years.
+The monthly sales chart combines sales by calendar month across the selected years. Comparisons should consider incomplete periods in the source data.
 
 The dashboard is connected to MySQL and can be manually refreshed after the ETL pipeline updates the database.
 
 ---
 
-## 08 | PROJECT STRUCTURE
+## 11 | PROJECT STRUCTURE
 
 ```text
 Retail_Sales_Analytics/
-│
-├── data/
-│   ├── raw/
-│   └── processed/
-│
-├── logs/
-│   └── pipeline.log
-│
-├── notebooks/
-│   └── retail_sales_analysis.ipynb
-│
-├── scripts/
-│   ├── etl_pipeline.py
-│   ├── load_to_mysql.py
-│   └── run_pipeline.py
-│
-├── .env
-├── .gitignore
-├── README.md
-├── retail_sales_analysis.sql
-├── retail_sales.pbix
-└── Retail_sales_dashboard.png
+|
+|-- data/
+|   |-- raw/
+|   |-- processed/
+|   |-- backup/
+|   |-- uploads/
+|   |-- test_upload/
+|
+|-- logs/
+|   |-- execution_history.json
+|   |-- pipeline logs
+|
+|-- notebooks/
+|   |-- retail_sales_analysis.ipynb
+|
+|-- scripts/
+|   |-- etl_pipeline.py
+|   |-- load_to_mysql.py
+|   |-- run_pipeline.py
+|   |-- validate_upload.py
+|   |-- process_upload.py
+|   |-- manual_order.py
+|   |-- execution_history.py
+|   |-- generate_test_data.py
+|
+|-- screenshots/
+|   |-- csv_upload.png
+|   |-- manual_order.png
+|   |-- execution_history.png
+|   |-- dashboard.png
+|
+|-- static/
+|   |-- style.css
+|   |-- script.js
+|
+|-- templates/
+|   |-- index.html
+|
+|-- app.py
+|-- .env
+|-- .gitignore
+|-- requirements.txt
+|-- README.md
+|-- retail_sales_analysis.sql
+|-- retail_sales.pbix
+|-- ETL_Automation_Proof.png
 ```
 
-This is the local project structure. Database credentials, large datasets, and execution logs are kept locally and should not be included in the public repository.
+This represents the local project structure.
+
+Large datasets, database credentials, backups, execution logs, and the Power BI source file are kept locally and are not included in the public repository.
 
 ---
 
-## 09 | HOW TO RUN THE PROJECT
+## 12 | HOW TO RUN THE PROJECT
 
 ### Prerequisites
 
 - Python
 - MySQL Server
 - Power BI Desktop
-- Source CSV datasets
+- Compatible source CSV datasets
+- Windows Task Scheduler (optional)
 
-### Install Dependencies
+### Step 1: Clone the Repository
 
 ```bash
-pip install pandas numpy sqlalchemy pymysql python-dotenv
+git clone https://github.com/Yuktajambhale/Retail-Sales-Analytics-ETL-Automation.git
+
+cd Retail-Sales-Analytics-ETL-Automation
 ```
 
-### Configure the Project
+### Step 2: Install Dependencies
 
-1. Place the source CSV files inside `data/raw/`.
-2. Create a local `.env` file with MySQL connection settings.
-3. Ensure the `retail_sales_db` database and initial `sales_data` table are available.
+```bash
+pip install -r requirements.txt
+```
 
-### Run the ETL Pipeline
+### Step 3: Configure MySQL
+
+Create a local `.env` file:
+
+```env
+MYSQL_HOST=localhost
+MYSQL_PORT=3306
+MYSQL_USER=your_username
+MYSQL_PASSWORD=your_password
+MYSQL_DATABASE=retail_sales_db
+```
+
+Create the required MySQL database and initialize the `sales_data` table with the appropriate schema before running the staging-table replacement workflow.
+
+Ensure that the MySQL service is running.
+
+### Step 4: Configure Source Data
+
+Place compatible source CSV files inside the `data/raw/` directory.
+
+```text
+data/raw/
+|-- customers.csv
+|-- products.csv
+|-- orders.csv
+|-- order_items.csv
+```
+
+The large synthetic source datasets are not distributed with this repository.
+
+### Step 5: Run the ETL Pipeline
 
 ```bash
 python scripts/run_pipeline.py
 ```
 
-### Verify the Output
+### Step 6: Start the Web Application
 
-- Check the pipeline execution logs.
+```bash
+python app.py
+```
+
+Open the following URL in a browser:
+
+```text
+http://127.0.0.1:5001
+```
+
+The application uses the Flask development server and is intended for local demonstration.
+
+### Step 7: Verify Results
+
+- Check pipeline execution logs.
 - Verify the record count in MySQL.
-- Execute the SQL analysis queries.
-- Open and refresh the Power BI dashboard.
+- Execute SQL analysis queries.
+- Test CSV upload and manual order entry.
+- Review execution history.
+- Connect Power BI to MySQL and refresh the dashboard.
+
+These instructions describe the local development setup. A fresh installation requires compatible source datasets and database initialization.
 
 ---
 
-<div align="center">
+## 13 | CURRENT SCOPE & FUTURE ENHANCEMENTS
 
-### SKILLS DEMONSTRATED
+### Current Scope
+
+- Automated batch ETL processing
+- Large dataset processing
+- MySQL staging-table replacement
+- Flask web application
+- CSV upload and manual order entry
+- Execution history and error handling
+- Daily scheduled ETL execution
+- Manual Power BI refresh
+
+### Future Enhancements
+
+- Incremental data processing
+- Real-time streaming using Apache Kafka
+- Automated Power BI refresh
+- Automatic database rollback
+- Cloud deployment
+- User authentication
+- Centralized monitoring and alerts
+
+---
+
+## 14 | SKILLS DEMONSTRATED
+
+<div align="center">
 
 ![ETL](https://img.shields.io/badge/ETL_Development-1E40AF?style=flat-square)
 ![Automation](https://img.shields.io/badge/Data_Automation-087F8C?style=flat-square)
 ![SQL](https://img.shields.io/badge/SQL_Analytics-1E40AF?style=flat-square)
 ![Validation](https://img.shields.io/badge/Data_Validation-087F8C?style=flat-square)
 ![BI](https://img.shields.io/badge/Business_Intelligence-1E40AF?style=flat-square)
+![Flask](https://img.shields.io/badge/Flask_Development-087F8C?style=flat-square)
+![API](https://img.shields.io/badge/API_Development-1E40AF?style=flat-square)
+![Error](https://img.shields.io/badge/Error_Handling-087F8C?style=flat-square)
+![Database](https://img.shields.io/badge/Database_Integration-1E40AF?style=flat-square)
+![Visualization](https://img.shields.io/badge/Data_Visualization-087F8C?style=flat-square)
+
+</div>
 
 ---
 
-### AUTHOR
+<div align="center">
 
-**Yukta Jambhale**
+## AUTHOR
+
+### Yukta Jambhale
 
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Yuktajambhale)
 [![Portfolio](https://img.shields.io/badge/Portfolio-1E40AF?style=for-the-badge&logo=googlechrome&logoColor=white)](https://yuktajambhale.github.io)
+
+---
+
+**Retail Sales Analytics & ETL Automation**
+
+*From Raw Data to Business Insights*
 
 </div>

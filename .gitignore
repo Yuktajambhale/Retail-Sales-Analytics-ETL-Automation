@@ -1,5 +1,7 @@
 # Environment Variables
 .env
+.env.*
+!.env.example
 
 # Python Cache
 __pycache__/
@@ -9,13 +11,27 @@ __pycache__/
 venv/
 .venv/
 
-# Large Datasets
-data/raw/
-data/processed/
+# Large Datasets and Uploads
+data/
 
 # Log Files
 logs/
 *.log
 
+# Backup Files
+*_backup.py
+*_before_*.py
+*_before_*.js
+*_before_*.html
+
 # Jupyter Notebook Checkpoints
 .ipynb_checkpoints/
+
+# Temporary Files
+*.tmp
+*.lock
+# Additional Backup Files
+*_backup.js
+*_backup.html
+# Power BI Source Files
+*.pbix

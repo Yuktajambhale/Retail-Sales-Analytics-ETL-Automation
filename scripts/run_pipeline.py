@@ -1,8 +1,13 @@
+# RETAIL SALES ANALYTICS - AUTOMATION
+
+# Importing required libraries
 import subprocess
 import sys
-import logging
 import time
+import logging
 from pathlib import Path
+from filelock import FileLock, Timeout
+
 
 # =====================================
 # 1. PROJECT DIRECTORY
@@ -14,6 +19,9 @@ LOG_DIR = BASE_DIR / "logs"
 LOG_DIR.mkdir(exist_ok=True)
 
 LOG_FILE = LOG_DIR / "pipeline.log"
+
+LOCK_FILE = LOG_DIR / "pipeline.lock"
+
 
 # =====================================
 # 2. LOGGING CONFIGURATION
@@ -29,21 +37,20 @@ logging.basicConfig(
     ]
 )
 
+
 # =====================================
-# 3. START AUTOMATION
+# 3. AUTOMATION FUNCTION
 # =====================================
 
-start_time = time.time()
+def run_pipeline():
 
-logging.info("================================")
-logging.info("RETAIL SALES AUTOMATION STARTED")
-logging.info("================================")
+    start_time = time.time()
 
-try:
+    logging.info("================================")
+    logging.info("RETAIL SALES AUTOMATION STARTED")
+    logging.info("================================")
 
-    # =====================================
-    # 4. EXECUTE ETL PIPELINE
-    # =====================================
+    # Execute ETL Pipeline
 
     logging.info("Running ETL Pipeline...")
 
@@ -58,9 +65,7 @@ try:
 
     logging.info("ETL Pipeline Completed Successfully!")
 
-    # =====================================
-    # 5. EXECUTE MYSQL LOADING
-    # =====================================
+    # Execute MySQL Loading
 
     logging.info("Loading Data into MySQL...")
 
@@ -75,14 +80,10 @@ try:
 
     logging.info("MySQL Data Loading Completed Successfully!")
 
-    # =====================================
-    # 6. TOTAL EXECUTION TIME
-    # =====================================
-
-    end_time = time.time()
+    # Calculate Execution Time
 
     execution_time = round(
-        (end_time - start_time) / 60, 2
+        (time.time() - start_time) / 60, 2
     )
 
     logging.info(
@@ -93,11 +94,31 @@ try:
     logging.info("AUTOMATION COMPLETED SUCCESSFULLY!")
     logging.info("================================")
 
+    return execution_time
+
+
 # =====================================
-# 7. ERROR HANDLING
+# 4. PIPELINE LOCK AND ERROR HANDLING
 # =====================================
 
-except Exception:
+if __name__ == "__main__":
 
-    logging.exception("Pipeline Failed!")
-    sys.exit(1)
+    try:
+
+        with FileLock(str(LOCK_FILE), timeout=0):
+
+            run_pipeline()
+
+    except Timeout:
+
+        logging.warning(
+            "Another pipeline is already running!"
+        )
+
+        sys.exit(2)
+
+    except Exception:
+
+        logging.exception("Pipeline Failed!")
+
+        sys.exit(1)

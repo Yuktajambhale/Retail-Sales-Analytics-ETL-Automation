@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Retail Data Processing Portal</title>
+
+    <!-- Connect CSS File -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>RETAIL DATA PORTAL</h1>
+        <p>ETL Automation System</p>
+    </header>
+
+    <!-- NAVIGATION BAR -->
+    <nav>
+        <button class="nav-btn active" data-page="upload">
+            Upload Data
+        </button>
+
+        <button class="nav-btn" data-page="order">
+            Add Order
+        </button>
+
+        <button class="nav-btn" data-page="history">
+            Execution History
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <!-- CSV UPLOAD SECTION -->
+        <section id="upload" class="page active">
+
+            <div class="card">
+
+                <h2>Upload Retail Data</h2>
+
+                <p class="description">
+                    Import retail datasets for automated
+                    data processing.
+                </p>
+
+                <form id="uploadForm"
+                      enctype="multipart/form-data">
+
+                    <label for="datasetType">
+                        Select Dataset Type
+                    </label>
+
+                    <select id="datasetType"
+                            name="dataset_type">
+
+                        <option value="all">
+                            All Datasets
+                        </option>
+
+                        <option value="customers">
+                            Customers
+                        </option>
+
+                        <option value="products">
+                            Products
+                        </option>
+
+                        <option value="orders">
+                            Orders
+                        </option>
+
+                        <option value="order_items">
+                            Order Items
+                        </option>
+
+                    </select>
+
+                    <!-- FILE UPLOAD AREA -->
+                    <div class="upload-area" id="dropArea">
+
+                        <h3>Drag & Drop CSV Files</h3>
+
+                        <p>or select files from your computer</p>
+
+                        <input type="file"
+                               id="csvFiles"
+                               name="files"
+                               accept=".csv"
+                               multiple
+                               required>
+
+                        <p class="file-info">
+                            Supported format: CSV
+                        </p>
+
+                    </div>
+
+                    <!-- SELECTED FILES -->
+                    <div id="fileList"></div>
+
+                    <!-- AUTOMATION INFORMATION -->
+                    <div class="automation-info">
+
+                        <p>Automatic Data Validation</p>
+
+                        <p>Automatic ETL Execution</p>
+
+                        <p>MySQL Database Integration</p>
+
+                    </div>
+
+                    <button type="submit"
+                            class="primary-btn">
+
+                        Upload & Process Data
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- PIPELINE STATUS -->
+            <div class="card">
+
+                <h2>Pipeline Execution Status</h2>
+
+                <div class="progress-container">
+
+                    <div id="progressBar"
+                         class="progress-bar">
+                    </div>
+
+                </div>
+
+                <p id="statusMessage">
+                    Waiting for dataset upload...
+                </p>
+
+                <ul class="pipeline-steps">
+
+                    <li>File Validation</li>
+
+                    <li>Data Extraction</li>
+
+                    <li>Data Cleaning & Transformation</li>
+
+                    <li>MySQL Data Loading</li>
+
+                    <li>Record Count Verification</li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+        <!-- ADD ORDER SECTION -->
+        <section id="order" class="page">
+
+            <div class="card">
+
+                <h2>Add New Sales Order</h2>
+
+                <p class="description">
+                    Enter new retail sales order details.
+                </p>
+
+                <form id="orderForm">
+
+                    <label>Customer ID</label>
+                    <input type="text"
+                           name="customer_id"
+                           required>
+
+                    <label>Product ID</label>
+                    <input type="text"
+                           name="product_id"
+                           required>
+
+                    <label>Order Date</label>
+                    <input type="date"
+                           name="order_date"
+                           required>
+
+                    <label>Quantity</label>
+                    <input type="number"
+                           name="quantity"
+                           min="1"
+                           required>
+
+                    <label>Unit Price</label>
+                    <input type="number"
+                           name="unit_price"
+                           min="0"
+                           step="0.01"
+                           required>
+
+                    <label>Discount (%)</label>
+                    <input type="number"
+                           name="discount_pct"
+                           min="0"
+                           max="100"
+                           step="0.01"
+                           value="0">
+
+                    <label>Payment Method</label>
+
+                    <select name="payment_method">
+
+                        <option>UPI</option>
+                        <option>Credit Card</option>
+                        <option>Debit Card</option>
+                        <option>Cash on Delivery</option>
+                        <option>Net Banking</option>
+                        <option>Wallet</option>
+
+                    </select>
+
+                    <button type="submit"
+                            class="primary-btn">
+
+                        Submit Order
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- EXECUTION HISTORY SECTION -->
+        <section id="history" class="page">
+
+            <div class="card">
+
+                <h2>Execution History</h2>
+
+                <p class="description">
+                    Monitor previous CSV uploads and
+                    manual order executions.
+                </p>
+
+                <div class="table-container"
+                     style="overflow-x: auto;">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>DATE &amp; TIME</th>
+
+                                <th>EXECUTION TYPE</th>
+
+                                <th>STATUS</th>
+
+                                <th>TOTAL RECORDS</th>
+
+                                <th>EXECUTION TIME</th>
+
+                                <th>MESSAGE</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="historyBody">
+
+                            <tr>
+
+                                <td colspan="6">
+                                    No execution history loaded.
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>Daily Scheduled ETL Execution: 9:00 PM</p>
+
+        <p>Retail Sales Analytics &amp; ETL Automation</p>
+
+    </footer>
+
+    <!-- Connect JavaScript File -->
+    <script src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</body>
+
+</html>
