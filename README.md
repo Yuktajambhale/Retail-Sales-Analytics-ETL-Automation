@@ -1,3 +1,4 @@
+
 <div align="center">
 
 # RETAIL SALES ANALYTICS & ETL AUTOMATION
@@ -19,15 +20,44 @@
 
 ---
 
+## PROJECT DEMO VIDEO
+
+<div align="center">
+
+[![Watch Project Demo](https://img.shields.io/badge/Watch-Project_Demo-2563EB?style=for-the-badge&logo=youtube&logoColor=white)](./demo/retail_sales_demo.mp4)
+
+**Complete Project Demonstration**
+
+**Duration:** 3 Minutes 35 Seconds
+
+</div>
+
+The demo provides a practical walkthrough of the Retail Sales Analytics and ETL Automation system.
+
+### Demo Highlights
+
+- Retail Data Portal
+- CSV File Upload
+- Automated ETL Processing
+- Data Processing Results
+- Manual Order Entry Interface
+- Execution History
+- Power BI Dashboard Refresh
+- Updated Business Performance Metrics
+
+[View or Download Demo Video](./demo/retail_sales_demo.mp4)
+
+---
+
 ## 01 | PROJECT OVERVIEW
 
 An end-to-end retail sales analytics and data automation project developed using Python, MySQL, Flask, and Power BI.
 
-The project processes large retail datasets, automates the ETL workflow, allows users to upload new datasets and create orders through a web application, and generates interactive business intelligence reports.
+The system processes large retail datasets, automates data preparation and database loading, provides a web interface for managing new retail transactions, and generates interactive business intelligence reports.
 
-| **1,500,011** | **37** | **4** | **Daily** |
+| **1.5 Million+** | **37** | **4** | **Daily** |
 |:---:|:---:|:---:|:---:|
-| Final Records | Final Columns | Source Datasets | ETL Schedule |
+| Sales Records | Final Columns | Source Datasets | ETL Schedule |
 
 ### Project Objectives
 
@@ -36,7 +66,8 @@ The project processes large retail datasets, automates the ETL workflow, allows 
 - Store processed data in MySQL.
 - Enable CSV uploads and manual order entry.
 - Monitor pipeline execution and errors.
-- Generate business insights using SQL and Power BI.
+- Generate meaningful business insights using SQL and Power BI.
+- Reduce manual intervention in data processing.
 
 ---
 
@@ -46,7 +77,7 @@ The project processes large retail datasets, automates the ETL workflow, allows 
 |:---|:---|
 | Python | ETL development and automation |
 | Pandas & NumPy | Data cleaning and transformation |
-| MySQL | Data storage |
+| MySQL | Database storage |
 | SQLAlchemy & PyMySQL | Database connectivity |
 | SQL | Business analysis |
 | Power BI | Dashboard and reporting |
@@ -54,6 +85,7 @@ The project processes large retail datasets, automates the ETL workflow, allows 
 | HTML, CSS & JavaScript | Website development |
 | FileLock | Pipeline execution control |
 | Jupyter Notebook | Exploratory data analysis |
+| Matplotlib & Seaborn | Data visualization |
 | Windows Task Scheduler | Scheduled automation |
 | Python Logging | Execution monitoring |
 | Git & GitHub | Version control |
@@ -92,7 +124,7 @@ flowchart TD
 
 The system supports scheduled batch processing and user-triggered ETL execution.
 
-Scheduled ETL execution starts directly from the existing raw CSV datasets.
+Scheduled execution starts directly from the existing raw CSV datasets.
 
 ---
 
@@ -100,7 +132,9 @@ Scheduled ETL execution starts directly from the existing raw CSV datasets.
 
 The project uses synthetic retail data to demonstrate large-scale data processing, automation, and business analytics.
 
-| Dataset | Initial Records | Updated Records |
+### Dataset Size
+
+| Dataset | Initial Records | Verified Test Records |
 |:---|---:|---:|
 | Customers | 50,000 | 50,010 |
 | Products | 5,000 | 5,010 |
@@ -108,7 +142,11 @@ The project uses synthetic retail data to demonstrate large-scale data processin
 | Order Items | 1,500,000 | 1,500,011 |
 | **Final Sales Dataset** | **1,500,000** | **1,500,011** |
 
-**Final Dataset Size:** 1,500,011 rows x 37 columns
+**Final Dataset Columns:** 37
+
+An additional set of 10 records per source dataset was generated for the project demonstration, with an expected final sales record count of 1,500,021.
+
+The verified test results and dashboard screenshots below represent earlier completed executions.
 
 ### Dataset Information
 
@@ -153,8 +191,8 @@ The project uses synthetic retail data to demonstrate large-scale data processin
 |:---|:---:|
 | Initial Source Missing Values | 0 |
 | Initial Source Duplicate Records | 0 |
-| Final Processed Records | 1,500,011 |
-| MySQL Records | 1,500,011 |
+| Verified Processed Records | 1,500,011 |
+| Verified MySQL Records | 1,500,011 |
 | Record Count Validation | Passed |
 
 ---
@@ -222,7 +260,7 @@ The CSV upload interface allows users to add new retail records and automaticall
 
 </div>
 
-*CSV upload interface with four selected source files, before pipeline execution.*
+*CSV upload interface with four selected source files before pipeline execution.*
 
 ---
 
@@ -258,7 +296,7 @@ The manual order interface allows users to create new retail sales orders throug
 
 </div>
 
-*Manual order entry form with sample transaction details, before submission.*
+*Manual order entry form with sample transaction details before submission.*
 
 ---
 
@@ -301,7 +339,9 @@ Scheduled ETL executions are monitored separately through pipeline logs.
 - Records failed web requests.
 - Restores backed-up CSV files when processing fails.
 
-Database status must be verified if a failure occurs during or after database loading. Automatic database rollback is not implemented.
+Database status must be verified if a failure occurs during or after database loading.
+
+Automatic database rollback is not implemented.
 
 ---
 
@@ -337,7 +377,7 @@ The current implementation uses full batch processing rather than incremental lo
 ### Manual Order Test
 
 | Metric | Value |
-|:---|---:|
+|:---|:---|
 | Order ID | 1000011 |
 | Customer ID | 1 |
 | Product ID | 1 |
@@ -399,7 +439,7 @@ SQL queries were developed to analyze:
 
 </div>
 
-*Final Power BI dashboard after CSV upload, manual order processing, and MySQL data refresh.*
+*Dashboard snapshot after the verified CSV upload, manual order processing, and MySQL data refresh.*
 
 ### Dashboard Visualizations
 
@@ -446,6 +486,9 @@ Retail_Sales_Analytics/
 |   |-- uploads/
 |   |-- test_upload/
 |
+|-- demo/
+|   |-- retail_sales_demo.mp4
+|
 |-- logs/
 |   |-- execution_history.json
 |   |-- pipeline logs
@@ -483,6 +526,7 @@ Retail_Sales_Analytics/
 |-- README.md
 |-- retail_sales_analysis.sql
 |-- retail_sales.pbix
+|-- Retail_sales_dashboard.png
 |-- ETL_Automation_Proof.png
 ```
 
@@ -566,7 +610,23 @@ http://127.0.0.1:5001
 
 The application uses the Flask development server and is intended for local demonstration.
 
-### Step 7: Verify Results
+### Step 7: Generate Test Data
+
+```bash
+python scripts/generate_test_data.py
+```
+
+The script generates new test records using the existing source datasets.
+
+Generated files are stored inside:
+
+```text
+data/test_upload/
+```
+
+These files can be uploaded through the Retail Data Portal.
+
+### Step 8: Verify Results
 
 - Check pipeline execution logs.
 - Verify the record count in MySQL.
@@ -630,6 +690,7 @@ These instructions describe the local development setup. A fresh installation re
 ### Yukta Jambhale
 
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Yuktajambhale)
+
 [![Portfolio](https://img.shields.io/badge/Portfolio-1E40AF?style=for-the-badge&logo=googlechrome&logoColor=white)](https://yuktajambhale.github.io)
 
 ---
